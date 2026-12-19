@@ -283,11 +283,13 @@ def load_accounts(server_name):
                 print(f"[+] Loaded {len(accounts)} accounts from JSON for {server_name}")
                 return accounts
         if server_name == "IND":
-            filename = "account_ind.txt"
-        elif server_name in {"BR", "US", "SAC", "NA"}:
-            filename = "account_br.txt"
-        else:
-            filename = "account_bd.txt"
+    filename = "account_ind.txt"
+elif server_name == "ME":
+    filename = "account_me.txt"
+elif server_name in {"BR", "US", "SAC", "NA"}:
+    filename = "account_br.txt"
+else:
+    filename = "account_bd.txt"
         filepath = os.path.join(base_dir, filename)
         if not os.path.exists(filepath):
             filepath = os.path.join(base_dir, "account_ind.txt")
